@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neverlost City RP</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* BACKGROUND */
+body {
+    color: white;
+    background-image: url("./background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 15px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+nav a {
+    color: #0ff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f0f;
+    text-shadow: 0 0 10px #f0f;
+}
+
+/* SECTION */
+section {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 120px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.7s;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h1, h2 {
+    text-shadow: 0 0 10px #0ff, 0 0 20px #f0f;
+}
+
+/* HERO LOGO */
+.hero {
+    font-size: 48px;
+    margin-top: 100px;
+    text-shadow: 0 0 20px #0ff, 0 0 40px #f0f;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #0ff; }
+    to { text-shadow: 0 0 30px #f0f; }
+}
+
+/* CARD */
+.card {
+    background: rgba(0,0,0,0.6);
+    border: 1px solid #0ff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 800px;
+    box-shadow: 0 0 15px #0ff;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #0ff, #f0f);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #f0f;
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-box {
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 25px #0ff;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: scale(0.8);}
+    to {opacity:1; transform: scale(1);}
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>🌆 Welcome to Neverlost City</h2>
+        <p>กรุณาอ่านกฎก่อนเข้าเล่น</p>
+        <button class="btn" onclick="acceptRules()">Accept Rules</button>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <a href="#home">หน้าแรก</a>
+    <a href="#rules">กฎ RP</a>
+    <a href="#punish">โทษ</a>
+    <a href="#apply">วิธีสมัคร</a>
+    <a href="https://discord.gg/DSjytQmZ" target="_blank">Discord</a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="show">
+    <div class="hero">Neverlost City RP</div>
+    <p>เมือง Roleplay สายจริงจัง (Serious RP)</p>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+<h2>📜 กฎ Roleplay</h2>
+<div class="card">
+<b>Fail RP</b> - ห้ามเล่นไม่สมจริง เช่น โดนยิงแล้ววิ่ง<br><br>
+<b>PG</b> - ห้ามทำเกินจริง เช่น 1v10<br><br>
+<b>MG</b> - ห้ามใช้ข้อมูลนอกเกม<br><br>
+<b>RDM</b> - ห้ามฆ่าแบบไม่มีเหตุผล<br><br>
+<b>VDM</b> - ห้ามใช้รถชนคน<br><br>
+<b>โกง</b> = แบนถาวร<br><br>
+<b>Toxic</b> - ห้ามด่ารุนแรง<br><br>
+<b>Staff</b> ต้องเคารพ
+</div>
+</section>
+
+<!-- PUNISH -->
+<section id="punish">
+<h2>⚖️ บทลงโทษ</h2>
+<div class="card">
+เตือน<br>
+Kick<br>
+แบนชั่วคราว<br>
+แบนถาวร
+</div>
+</section>
+
+<!-- APPLY -->
+<section id="apply">
+<h2>📩 วิธีสมัคร</h2>
+<div class="card">
+1. เข้า Discord<br>
+2. อ่านกฎ<br>
+3. สมัคร<br>
+4. รอ Staff อนุมัติ<br>
+
+<a href="https://discord.gg/DSjytQmZ" target="_blank">
+<button class="btn">เข้า Discord</button>
+</a>
+</div>
+</section>
+
+<script>
+function acceptRules(){
+    document.getElementById("popup").style.display = "none";
+}
+
+/* SCROLL EFFECT */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 300;
+
+        if(top >= offset){
+            sec.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
